@@ -1,0 +1,22 @@
+---
+name: Checks
+
+on: [push]
+
+jobs: #referenced somewhere for github action
+  test-lint:
+    name: Test And lint
+    runs-on: ubuntu-20.04
+    steps:
+     - name: Login to docker hub
+       uses: docker/login-action@v1
+       with: #passthe parameter
+        username: ${{ secrets.DOCKERHUB_USER }}
+        password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+    -  name:Checkout:
+       uses: action/checkout@v2
+    -  name: Test
+       run: docker-compose run --rm app sh -c "python manage.py test"
+    -  name: lint
+       run: docker-compose run --rm app sh -c "flake8"
